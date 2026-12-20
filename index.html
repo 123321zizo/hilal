@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هلال رمضان</title>
+<meta name="description" content="اعمل هلالك وخلّي صحابك يلزقوا عليه ورق فيه كلمة حلوة أو دعوة، وافتحه أول يوم رمضان.">
+<meta property="og:title" content="هلال رمضان">
+<meta property="og:description" content="الزق ورقة على هلالي واكتبلي كلمة حلوة أو دعوة، هفتحها أول يوم رمضان 🌙">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M20 3a13 13 0 1 0 9 22A11 11 0 0 1 20 3z' fill='%23c08a2c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg1:#eeede8;--bg2:#d5d3cc;--ink:#1d1f1c;--mute:#5d5f59;--btn:#1e3348;--btnInk:#f4f1e8;--card:#efeee9;--line:#c9c7bf;--gold:#c9a24a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Amiri,serif;font-weight:700;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#scene{position:fixed;inset:0;touch-action:none}
+#scene canvas{display:block;width:100%;height:100%;cursor:grab}
+#scene canvas:active{cursor:grabbing}
+.top{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;z-index:3;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font-family:Amiri,serif;font-size:30px;font-weight:700;font-style:italic;text-decoration:none}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.iconbtn:hover{background:#0000000d}
+.hero{position:fixed;top:70px;inset-inline:0;text-align:center;z-index:2;pointer-events:none;padding:0 16px;transition:opacity .4s}
+.hero h1{font-size:clamp(34px,5.4vw,56px)}
+.hero p{margin:6px auto 0;color:var(--mute);font-size:clamp(15px,1.6vw,18px);max-width:60ch}
+.loader{position:fixed;inset:0;display:grid;place-items:center;z-index:1;color:var(--mute)}
+.loader i{display:block;width:44px;height:8px;border-radius:9px;background:var(--btn);margin:4px auto;animation:st 1.2s ease-in-out infinite}
+.loader i:nth-child(2){width:34px;animation-delay:.15s}.loader i:nth-child(3){width:24px;animation-delay:.3s}
+@keyframes st{50%{opacity:.25;transform:translateY(-4px)}}
+
+.bottom{position:fixed;bottom:22px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:3;padding:0 16px;pointer-events:none}
+.bottom>*{pointer-events:auto}
+.pill{height:64px;padding:0 44px;border-radius:99px;background:var(--btn);color:var(--btnInk);font-weight:600;font-size:19px;box-shadow:0 14px 30px #1e334840;transition:transform .15s}
+.pill:hover{transform:translateY(-1px)}
+.pill:disabled{opacity:.5;cursor:default}
+.chip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-height:46px;padding:4px 20px;border-radius:30px;background:#f3f2ee;border:1px solid var(--line);color:var(--mute);font-size:15px}
+.chip b{color:var(--ink);font-weight:600}
+.chip button,.chip a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.hint{font-size:13px;color:var(--mute)}
+
+.panel{position:fixed;top:14px;bottom:14px;left:14px;width:min(460px,calc(100vw - 28px));background:var(--card);border-radius:24px;box-shadow:0 20px 60px #0000002a;z-index:5;display:flex;flex-direction:column;transform:translateX(calc(-100% - 30px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel.on{transform:none}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:22px 26px 6px}
+.phead h2{font-size:34px}
+.phead p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.pbody{flex:1;overflow:auto;padding:8px 26px 16px}
+.pfoot{padding:14px 26px 18px;text-align:center}
+.pfoot .pill{width:100%;height:58px}
+.pfoot small{display:block;color:var(--mute);margin-top:8px}
+.f{margin-top:18px}
+.f>label,.f>.lb{display:block;font-weight:500;margin-bottom:8px;color:#3c3e3a}
+.f .lb span{color:var(--ink);font-weight:600;margin-inline-start:6px}
+.f input,.f textarea{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid #8f918a;background:#f7f6f2}
+.f textarea{min-height:130px;resize:vertical;line-height:1.7}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 -3px 6px #0002,0 1px 2px #0002;outline-offset:3px}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{background:#e2e1db;border-radius:14px;padding:12px 6px;display:grid;justify-items:center;gap:4px;font-size:14px;min-height:72px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#f4f1e8}
+.err{color:#9b2c22;font-size:14px;min-height:20px;margin-top:10px}
+.del{color:#9b2c22;text-decoration:underline;margin-top:6px;min-height:44px}
+.link{display:flex;gap:8px}
+.link input{direction:ltr;text-align:left;font-size:15px!important}
+.sbtn{height:52px;padding:0 18px;border-radius:14px;background:#e2e1db;font-weight:600;white-space:nowrap}
+.share-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.share-row a,.share-row button{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;font-weight:600;text-decoration:none}
+.wa{background:#1f8f4e;color:#fff}
+.code{font:700 28px/1 ui-monospace,monospace;letter-spacing:4px;direction:ltr;text-align:center;background:#fff;border:1.5px dashed #8f918a;border-radius:14px;padding:16px;margin-top:8px}
+.note-warn{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:700px){
+ .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:88vh;transform:translateY(calc(100% + 20px))}
+ .top{padding:14px 16px}.hero{top:58px}.pill{height:58px;padding:0 34px}
+}
+
+dialog{border:0;border-radius:24px;padding:0;width:min(92vw,440px);box-shadow:0 30px 80px #0005;background:transparent}
+dialog::backdrop{background:#1d1f1c66;backdrop-filter:blur(3px)}
+.paper{padding:34px 28px 24px;border-radius:20px;position:relative;background:#f4f2ea}
+.paper.pin::before{content:"";position:absolute;top:-10px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2a6,var(--gold) 55%,#8a6a22);box-shadow:0 3px 6px #0004}
+.msg{white-space:pre-wrap;font-family:Amiri,serif;font-size:23px;line-height:1.75;color:#2b2416}
+.sig{margin-top:14px;font-weight:600;color:#6b5320}
+.drow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.close{height:48px;padding:0 24px;border-radius:99px;background:#00000014;font-weight:600}
+.howto ol{margin:10px 0 0;padding-inline-start:20px;line-height:1.9;color:#3a3427}
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;z-index:9;transition:transform .3s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="loader" id="loader"><div><i></i><i></i><i></i></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="top">
+  <a class="logo" href="./">هلال</a>
+  <button class="iconbtn" id="help" aria-label="إزاي بيشتغل؟"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+</div>
+<div class="hero" id="hero">
+  <h1 id="title">خلّي صحابك يزيّنوا هلالك.</h1>
+  <p id="sub">يلزقوا عليه ورق فيه كلمة حلوة أو دعوة، وتفتحه أول يوم رمضان.</p>
+</div>
+
+<div class="bottom">
+  <button class="pill" id="main">اعمل هلالك</button>
+  <div class="chip" id="chip"></div>
+  <div class="hint" id="hint">لفّ المشهد بالماوس أو بصباعك</div>
+</div>
+
+<!-- write a note -->
+<aside class="panel" id="pw" aria-label="ورقتك">
+  <div class="phead"><div><h2 id="pwTitle">ورقتك على الهلال</h2><p id="pwSub">اكتب كلمة حلوة أو دعوة، وهتتفتح أول يوم رمضان.</p></div>
+    <button class="iconbtn" data-close aria-label="قفل"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <form class="pbody" id="fw">
+    <div class="f"><label for="txt">الكلمة أو الدعوة</label><textarea id="txt" maxlength="300" required placeholder="رمضان كريم، ربنا يجعله شهر خير وبركة عليك…"></textarea></div>
+    <div class="f"><label for="nm">اسمك</label><input id="nm" maxlength="24" autocomplete="name"></div>
+    <div class="f"><div class="lb">لون الورقة<span id="pcName"></span></div><div class="sw" id="pcolors"></div></div>
+    <div class="err" id="err"></div>
+    <button type="button" class="del" id="del" hidden>شيل ورقتي</button>
+  </form>
+  <div class="pfoot"><button class="pill" id="save" form="fw" type="submit">الزقها على الهلال</button><small>من غير حساب. تقدر تعدّل ورقتك من نفس الجهاز.</small></div>
+</aside>
+
+<!-- make / customize -->
+<aside class="panel" id="pc" aria-label="هلالك">
+  <div class="phead"><div><h2 id="pcTitle">اعمل هلالك</h2><p>اختار شكله. تقدر تغيّره في أي وقت.</p></div>
+    <button class="iconbtn" data-close aria-label="قفل"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="pbody">
+    <div class="f"><label for="oname">اسمك</label><input id="oname" maxlength="24" autocomplete="name"></div>
+    <div class="f"><div class="lb">اللون<span id="glName"></span></div><div class="sw" id="glazes"></div></div>
+    <div class="f"><div class="lb">اللي فوقه<span id="tpName"></span></div><div class="seg" id="toppers"></div></div>
+    <div class="f"><div class="lb">اللمبات<span id="ltName"></span></div><div class="seg" id="lights"></div></div>
+    <div class="err" id="cerr"></div>
+  </div>
+  <div class="pfoot"><button class="pill" id="csave">اعمل هلالي</button><small>مجاني، ومن غير حساب.</small></div>
+</aside>
+
+<!-- share -->
+<aside class="panel" id="ps" aria-label="شارك هلالك">
+  <div class="phead"><div><h2>شارك هلالك</h2><p>ابعت اللينك لصحابك عشان يلزقوا ورقهم.</p></div>
+    <button class="iconbtn" data-close aria-label="قفل"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="pbody">
+    <div class="f"><label for="shareUrl">لينك هلالك</label>
+      <div class="link"><input id="shareUrl" readonly><button class="sbtn" id="copy">انسخ</button></div>
+      <div class="share-row">
+        <a class="wa" id="wa" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>واتساب</a>
+        <button class="sbtn" id="nshare" style="height:54px">مشاركة…</button>
+      </div>
+    </div>
+    <div class="f" id="codeBox"><div class="lb">كود هلالك السري</div>
+      <div class="code" id="ocode"></div>
+      <div class="note-warn">احتفظ بالكود ده ومتبعتهوش لحد. بيه تفتح هلالك وتخصّصه من أي موبايل أو جهاز تاني.</div>
+    </div>
+  </div>
+  <div class="pfoot"><button class="pill" data-close>تمام</button></div>
+</aside>
+
+<dialog id="dr"><div class="paper pin" id="rpaper"><div class="msg" id="rmsg"></div><div class="sig" id="rsig"></div>
+  <div class="drow"><button class="close" data-dlg="dr">قفل</button><button class="del" id="odel" hidden>شيل الورقة دي</button></div></div></dialog>
+<dialog id="dc"><form class="paper" id="fc"><h2 style="font-size:30px">افتح هلالك بالكود</h2>
+  <div class="f"><label for="ccode">الكود السري</label><input id="ccode" maxlength="12" autocomplete="off" style="direction:ltr;text-align:center;letter-spacing:3px" required></div>
+  <div class="err" id="ccerr"></div>
+  <div class="drow"><button class="pill" type="submit" style="height:50px;padding:0 26px;font-size:16px">افتح</button><button class="close" type="button" data-dlg="dc">إلغاء</button></div></form></dialog>
+<dialog id="dh"><div class="paper howto"><h2 style="font-size:30px">إزاي بيشتغل؟</h2><ol><li>اعمل هلالك واختار لونه والزينة اللي فوقه.</li><li>ابعت اللينك لصحابك على واتساب أو أي مكان.</li><li>كل واحد يلزق ورقة فيها كلمة حلوة أو دعوة، من غير حساب.</li><li>الورق يفضل مقفول ويتفتح أول يوم رمضان (حوالي ٨ فبراير ٢٠٢٧).</li></ol><div class="drow"><button class="close" data-dlg="dh">تمام</button></div></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const SB='https://dcwjbitbaovbrxmfbmhz.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjd2piaXRiYW92YnJ4bWZibWh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODAxMTEsImV4cCI6MjExMzM1NjExMX0.tI75aQDnXER0w-bMZOvv_coYxwbP_3fMdvGg-Y_SlBg';
+let OPEN=new Date('2027-02-08T00:00:00+02:00');
+const PAPERS=[['#fbf3d5','كريمي'],['#f6d7b0','مشمشي'],['#d7e8cf','نعناعي'],['#cfe0f2','سماوي'],['#f3d1d8','وردي'],['#e2d6f0','لافندر']];
+const GLAZES=[['#c08a2c','دهبي'],['#1f3550','كحلي'],['#efe9dc','عاجي'],['#2f5f52','زيتوني'],['#7d3434','عنابي'],['#8fb2c8','سماوي'],['#4b3d6e','بنفسجي'],['#c98c6a','نحاسي'],['#262626','أسود']];
+const TOPPERS=[['star','نجمة','<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'],['lantern','فانوس','<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v3M8 7h8l1 2H7zM8 9h8l-1 9H9zM9 18h6l-1 3h-4z"/></svg>'],['none','ولا حاجة','<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>']];
+const LIGHTS=[['warm','دافية','<svg width="40" height="18" viewBox="0 0 40 18"><path d="M2 4q18 10 36 0" fill="none" stroke="currentColor"/><circle cx="10" cy="10" r="3" fill="#f2b33d"/><circle cx="20" cy="12" r="3" fill="#f2b33d"/><circle cx="30" cy="10" r="3" fill="#f2b33d"/></svg>'],['color','ملونة','<svg width="40" height="18" viewBox="0 0 40 18"><path d="M2 4q18 10 36 0" fill="none" stroke="currentColor"/><circle cx="10" cy="10" r="3" fill="#e2553f"/><circle cx="20" cy="12" r="3" fill="#f2b33d"/><circle cx="30" cy="10" r="3" fill="#4b7be0"/></svg>'],['none','من غير','<svg width="40" height="18" viewBox="0 0 40 18" fill="none" stroke="currentColor"><path d="M2 4q18 10 36 0"/><circle cx="10" cy="10" r="3"/><circle cx="20" cy="12" r="3"/><circle cx="30" cy="10" r="3"/></svg>']];
+const DEF={name:'',glaze:GLAZES[0][0],topper:'star',lights:'warm'};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isOpen=()=>new Date()>=OPEN;
+const pick=(list,v,d)=>list.some(x=>x[0]===v)?v:d;
+function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)}
+let settings={...DEF},draft={...DEF},paper=PAPERS[0][0],notes=[];
+/* ---------- 3D ---------- */
+const host=$('scene');
+let scene,camera,renderer,controls,world,moon,moonMat,notesG,lightsG,topperG,ray,ptr,FRONT=0,hovered=null;
+const R=3,IC={x:1.3,y:0.5},IR=2.55;
+
+function terrazzo(){
+  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+  x.fillStyle='#d9d4c6';x.fillRect(0,0,512,512);
+  const cols=['#bdb6a5','#9c9483','#d4ccb9','#7f8a83','#c9b58c','#ffffff'];
+  for(let i=0;i<2600;i++){x.fillStyle=cols[i%cols.length];x.globalAlpha=.35+Math.random()*.5;const r=Math.random()*2.2+.4;x.beginPath();x.arc(Math.random()*512,Math.random()*512,r,0,7);x.fill()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.encoding=THREE.sRGBEncoding;return t;
+}
+function crescentShape(){
+  const pts=[];
+  for(let i=0;i<=200;i++){const a=i/200*Math.PI*2,x=Math.cos(a)*R,y=Math.sin(a)*R;if(Math.hypot(x-IC.x,y-IC.y)>IR)pts.push(new THREE.Vector2(x,y))}
+  for(let i=200;i>=0;i--){const a=i/200*Math.PI*2,x=IC.x+Math.cos(a)*IR,y=IC.y+Math.sin(a)*IR;if(Math.hypot(x,y)<R)pts.push(new THREE.Vector2(x,y))}
+  return new THREE.Shape(pts);
+}
+function innerR(a){const ux=Math.cos(a),uy=Math.sin(a),b=ux*IC.x+uy*IC.y;return b+Math.sqrt(b*b-(IC.x*IC.x+IC.y*IC.y)+IR*IR)}
+const ceramic=(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.32,metalness:0,clearcoat:.7,clearcoatRoughness:.25,envMapIntensity:.45,...o});
+
+function makeLantern(color,scale){
+  const g=new THREE.Group(),m=ceramic(color),gold=ceramic('#d0a64e',{metalness:.6,roughness:.3});
+  const glow=new THREE.MeshStandardMaterial({color:'#ffd08a',emissive:'#ff9a3c',emissiveIntensity:1.3,roughness:.4});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.42,.34,1,8),glow);g.add(body);
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const bar=new THREE.Mesh(new THREE.BoxGeometry(.07,1,.07),m);bar.position.set(Math.cos(a)*.41,0,Math.sin(a)*.41);bar.rotation.y=-a;g.add(bar)}
+  const top=new THREE.Mesh(new THREE.ConeGeometry(.56,.55,8),m);top.position.y=.78;g.add(top);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.1,8),m);rim.position.y=.53;g.add(rim);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.38,.3,.2,8),m);base.position.y=-.6;g.add(base);
+  const k=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),gold);k.position.y=1.1;g.add(k);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.12,.035,10,24),gold);ring.position.y=1.26;g.add(ring);
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  g.scale.setScalar(scale);return g;
+}
+
+function init3D(){
+  if(!window.THREE){$('loader').textContent='المتصفح مقدرش يحمّل الـ 3D، جرّب تفتح الصفحة تاني';return false}
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(32,1,.1,200);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.enablePan=false;controls.minDistance=11;controls.maxDistance=40;
+  controls.minPolarAngle=Math.PI*.22;controls.maxPolarAngle=Math.PI*.52;
+  controls.autoRotate=!reduce;controls.autoRotateSpeed=.6;
+  controls.addEventListener('start',()=>controls.autoRotate=false);
+
+  scene.add(new THREE.HemisphereLight('#ffffff','#b9b2a2',.35));
+  const sun=new THREE.DirectionalLight('#fff4e2',1.5);sun.position.set(-5,10,7);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});sun.shadow.radius=6;sun.shadow.bias=-.0005;
+  scene.add(sun);
+
+  world=new THREE.Group();scene.add(world);
+  // pedestal (two stacked stone discs like a plinth)
+  const stone=new THREE.MeshStandardMaterial({map:terrazzo(),roughness:.85,envMapIntensity:.4});
+  const p1=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,.42,96),stone);p1.position.y=-3.95;p1.receiveShadow=true;p1.castShadow=true;world.add(p1);
+  const p2=new THREE.Mesh(new THREE.CylinderGeometry(5.75,5.75,.3,96),stone);p2.position.y=-4.3;p2.receiveShadow=true;world.add(p2);
+
+  // crescent
+  const depth=.75,bev=.32;
+  const geo=new THREE.ExtrudeGeometry(crescentShape(),{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:.2,bevelSegments:10,curveSegments:64});
+  geo.translate(0,0,-depth/2);geo.computeVertexNormals();FRONT=depth/2+bev;
+  moonMat=ceramic(settings.glaze);
+  moon=new THREE.Group();moon.position.y=.15;world.add(moon);
+  const cres=new THREE.Mesh(geo,moonMat);cres.castShadow=true;cres.receiveShadow=true;moon.add(cres);
+  // stand
+  const standMat=ceramic('#d0a64e',{metalness:.55,roughness:.3});
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,1.1,24),standMat);stem.position.set(-.55,-3.3,0);stem.castShadow=true;world.add(stem);
+  const foot=new THREE.Mesh(new THREE.CylinderGeometry(.7,.85,.22,48),standMat);foot.position.set(-.55,-3.63,0);foot.castShadow=true;foot.receiveShadow=true;world.add(foot);
+
+  notesG=new THREE.Group();moon.add(notesG);
+  lightsG=new THREE.Group();moon.add(lightsG);
+  topperG=new THREE.Group();moon.add(topperG);
+
+  // lanterns on the pedestal (like the gifts under the tree)
+  [['#1f3550',1,[-3.6,-3.1,1.9],.3],['#7d3434',.8,[3.3,-3.3,2.3],-.4],['#2f5f52',.65,[2.4,-3.42,-2.6],.8],['#efe9dc',.7,[-3.2,-3.37,-2.4],.2]].forEach(([c,s,p,r])=>{const l=makeLantern(c,s);l.position.set(p[0],-3.74+.7*s,p[2]);l.rotation.y=r;world.add(l)});
+  // dates bowl
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.75,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),ceramic('#efe9dc',{side:THREE.DoubleSide}));bowl.position.set(.9,-3.0,3.4);bowl.castShadow=true;world.add(bowl);
+  const dm=ceramic('#5a2f1c',{roughness:.45});
+  for(let i=0;i<9;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),dm);d.scale.set(1,1,1.7);const a=i/9*Math.PI*2;d.position.set(.9+Math.cos(a)*(i%3?.38:.1),-3.02+(i%3?0:.12),3.4+Math.sin(a)*(i%3?.38:.1));d.rotation.y=a;d.castShadow=true;world.add(d)}
+
+  ray=new THREE.Raycaster();ptr=new THREE.Vector2();
+  let down=null;
+  renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
+  renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv<6)pickNote(e,true)});
+  renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pickNote(e,false)});
+  const ro=new ResizeObserver(resize);ro.observe(host);resize();
+  applyLook(settings);
+  $('loader').remove();
+  animate();
+  return true;
+}
+function resize(){
+  const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const d=w<700?34:22;camera.position.set(0,2.6,d);controls.target.set(0,w<700?.5:.6,0);
+  camera.updateProjectionMatrix();controls.update();
+}
+function pickNote(e,click){
+  const r=renderer.domElement.getBoundingClientRect();
+  ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ptr,camera);
+  let o=ray.intersectObjects(notesG.children,true)[0]?.object;while(o&&!o.userData.note)o=o.parent;
+  if(click){if(o)readNote(o.userData.note);return}
+  if(hovered!==o){hovered=o||null;renderer.domElement.style.cursor=o?'pointer':''}
+}
+function clear(g){g.children.slice().forEach(m=>{g.remove(m);m.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose?.()}})})}
+
+function applyLook(s){
+  if(!moonMat)return;
+  moonMat.color.set(pick(GLAZES,s.glaze,DEF.glaze));
+  // topper
+  clear(topperG);
+  const gold=ceramic('#d6ad55',{metalness:.55,roughness:.28});
+  if(s.topper==='star'){
+    const sh=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.2:.5,a=i/10*Math.PI*2+Math.PI/2;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+    const st=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:5}),gold);
+    st.geometry.center();st.position.set(1.75,1.55,0);st.castShadow=true;topperG.add(st);topperG.userData.spin=st;
+  }else if(s.topper==='lantern'){
+    const l=makeLantern(pick(GLAZES,s.glaze,DEF.glaze),.55);
+    const tipA=88*Math.PI/180,tx=Math.cos(tipA)*(R-.15),ty=Math.sin(tipA)*(R-.15);
+    const cord=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.9,6),gold);cord.position.set(tx,ty-.45,0);topperG.add(cord);
+    l.position.set(tx,ty-1.62,0);topperG.add(l);topperG.userData.swing=l;
+  }
+  // lights
+  clear(lightsG);
+  if(s.lights!=='none'){
+    const pts=[];for(let i=0;i<=60;i++){const a=(104+i*3)*Math.PI/180,r=R-.04+Math.sin(i*.55)*.06;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,FRONT-.12+Math.sin(i*.9)*.05))}
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const wire=new THREE.Mesh(new THREE.TubeGeometry(curve,160,.018,6),new THREE.MeshStandardMaterial({color:'#222',roughness:.6}));lightsG.add(wire);
+    const cols=s.lights==='warm'?['#ffc35a']:['#ff5a45','#ffc23d','#4f8cff','#4fd18b'];
+    for(let i=0;i<22;i++){const p=curve.getPoint((i+.5)/22);const c=cols[i%cols.length];
+      const b=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.8,roughness:.3}));
+      b.scale.set(1,1.25,1);b.position.copy(p).add(new THREE.Vector3(0,-.07,.03));b.userData.ph=i;lightsG.add(b)}
+  }
+}
+
+function paperTex(d,open){
+  const c=document.createElement('canvas');c.width=240;c.height=280;const x=c.getContext('2d');
+  const r=26;x.beginPath();x.roundRect?x.roundRect(4,4,232,272,r):x.rect(4,4,232,272);x.fillStyle=pick(PAPERS,d.color,PAPERS[0][0]);x.fill();
+  x.fillStyle='rgba(120,90,40,.10)';for(let y=96;y<250;y+=30)x.fillRect(30,y,180,2);
+  x.fillStyle='#3b2f18';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';
+  if(open){x.font='700 40px Amiri, serif';x.fillText((d.name||'✦').slice(0,10),120,150,200)}
+  else{x.strokeStyle='#3b2f18';x.lineWidth=5;x.lineJoin='round';x.strokeRect(62,104,116,80);x.beginPath();x.moveTo(62,106);x.lineTo(120,152);x.lineTo(178,106);x.stroke();
+    x.font='600 24px "IBM Plex Sans Arabic", sans-serif';x.fillText('رمضان',120,224)}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;
+}
+function slots(n){
+  const s=[],sz=n>24?.5:n>12?.6:.72;
+  // walk along the crescent body, two rows where it is wide
+  const cand=[];
+  for(let a=116;a<=300;a+=2){const ar=a*Math.PI/180,ri=innerR(ar),w=R-ri;if(w<sz*1.35)continue;
+    const rows=w>sz*2.6?2:1;for(let k=0;k<rows;k++){const rr=rows===1?(R+ri)/2:ri+w*(k?.72:.3);cand.push({a:ar,r:rr})}}
+  const step=Math.max(1,cand.length/Math.max(n,1));
+  for(let i=0;i<n;i++){const c=cand[Math.min(cand.length-1,Math.floor(i*step+step/2))]||{a:Math.PI,r:R-.7};s.push({...c,sz})}
+  return s;
+}
+function render3D(){
+  if(!notesG)return;clear(notesG);
+  const open=isOpen(),sl=slots(notes.length);
+  const pinM=ceramic('#d6ad55',{metalness:.55,roughness:.3});
+  notes.forEach((d,i)=>{
+    const p=sl[i],h=hash(d.id),g=new THREE.Group(),w=p.sz,hh=p.sz*1.16;
+    const sh=new THREE.Shape(),rr=.09*w/.72;sh.moveTo(-w/2+rr,-hh/2);sh.lineTo(w/2-rr,-hh/2);sh.quadraticCurveTo(w/2,-hh/2,w/2,-hh/2+rr);sh.lineTo(w/2,hh/2-rr);sh.quadraticCurveTo(w/2,hh/2,w/2-rr,hh/2);sh.lineTo(-w/2+rr,hh/2);sh.quadraticCurveTo(-w/2,hh/2,-w/2,hh/2-rr);sh.lineTo(-w/2,-hh/2+rr);sh.quadraticCurveTo(-w/2,-hh/2,-w/2+rr,-hh/2);
+    const back=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.025,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:pick(PAPERS,d.color,PAPERS[0][0]),roughness:.9}));
+    back.castShadow=true;g.add(back);
+    const front=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshStandardMaterial({map:paperTex(d,d.text!=null),transparent:true,alphaTest:.5,roughness:.85}));front.position.z=.027;g.add(front);
+    const pin=new THREE.Mesh(new THREE.SphereGeometry(.07*w/.72+.02,16,12),pinM);pin.position.set(0,hh/2-.1*w/.72,.07);pin.castShadow=true;g.add(pin);
+    if(d.mine){const ring=new THREE.Mesh(new THREE.TorusGeometry(w*.62,.012,8,40),new THREE.MeshBasicMaterial({color:'#1e3348'}));ring.scale.y=1.16;ring.position.z=.03;g.add(ring)}
+    g.position.set(Math.cos(p.a)*p.r,Math.sin(p.a)*p.r,FRONT+.03);
+    g.rotation.z=((h%26)-13)*Math.PI/180;g.rotation.y=-.05;
+    g.userData.note=d;g.userData.base=g.rotation.z;notesG.add(g);
+  });
+}
+function animate(){
+  requestAnimationFrame(animate);
+  const t=performance.now()/1000;
+  if(!reduce){
+    moon.position.y=.15+Math.sin(t*.9)*.06;
+    topperG.userData.spin&&(topperG.userData.spin.rotation.y=t*1.1);
+    topperG.userData.swing&&(topperG.userData.swing.rotation.z=Math.sin(t*1.4)*.06);
+    lightsG.children.forEach(b=>{if(b.userData.ph!=null)b.material.emissiveIntensity=.7+Math.sin(t*2.2+b.userData.ph*.8)*.35});
+    notesG.children.forEach((n,i)=>{const s=n===hovered?1.15:1;n.scale.lerp(new THREE.Vector3(s,s,s),.18);n.rotation.x=Math.sin(t*1.3+i)*.05})
+  }
+  controls.update();renderer.render(scene,camera);
+}
+
+
+/* ---------- storage & api ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function rpc(fn,args){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error(await r.text());
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+const params=new URLSearchParams(location.search);
+let HID=(params.get('h')||'').replace(/[^a-z0-9]/g,'').slice(0,12)||null;
+const owned=()=>store.get('hilal_owned',{});            // {id: code}
+const myNotes=()=>store.get('hilal_notes_'+HID,{});      // {noteId:{token,text,name,color}}
+const isOwner=()=>!!(HID&&owned()[HID]);
+const shareLink=()=>location.origin+location.pathname+'?h='+HID;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- panels ---------- */
+const swatch=(el,list,cur,label,onPick)=>{
+  el.innerHTML=list.map(([c,n])=>`<button type="button" data-v="${c}" aria-label="${n}" aria-pressed="${c===cur}" style="background:${c}"></button>`).join('');
+  label.textContent=(list.find(x=>x[0]===cur)||list[0])[1];
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));label.textContent=b.getAttribute('aria-label');onPick(b.dataset.v)};
+};
+const segs=(el,list,cur,label,onPick)=>{
+  el.innerHTML=list.map(([v,n,ic])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${ic}<span>${n}</span></button>`).join('');
+  label.textContent=(list.find(x=>x[0]===cur)||list[0])[1];
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));label.textContent=b.querySelector('span').textContent;onPick(b.dataset.v)};
+};
+let openId=null;
+function openPanel(id){openId=id;['pw','pc','ps'].forEach(p=>$(p).classList.toggle('on',p===id));$('hero').style.opacity=id?0:1}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{if(openId==='pc'){applyLook(settings)}openPanel(null)});
+document.querySelectorAll('[data-dlg]').forEach(b=>b.onclick=()=>$(b.dataset.dlg).close());
+$('help').onclick=()=>$('dh').showModal();
+
+/* write a note */
+let editing=null;
+function openWrite(){
+  $('err').textContent='';
+  const mine=Object.entries(myNotes()).find(([id])=>notes.some(n=>n.id===id));
+  editing=mine?mine[0]:null;const m=mine?.[1];
+  $('txt').value=m?.text||'';$('nm').value=m?.name||store.get('hilal_myname','');
+  paper=pick(PAPERS,m?.color,PAPERS[0][0]);
+  swatch($('pcolors'),PAPERS,paper,$('pcName'),v=>paper=v);
+  $('del').hidden=!m;$('pwTitle').textContent=m?'عدّل ورقتك':'ورقتك على الهلال';
+  $('pwSub').textContent=`اكتب كلمة حلوة أو دعوة لـ${settings.name||'صاحب الهلال'}، وهتتفتح أول يوم رمضان.`;
+  $('save').textContent=m?'احفظ التعديل':'الزقها على الهلال';
+  openPanel('pw');
+}
+$('fw').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('txt').value.trim(),name=$('nm').value.trim();if(!text)return;
+  $('save').disabled=true;$('err').textContent='';
+  try{
+    const mn=myNotes();
+    if(editing){
+      const ok=await rpc('edit_note',{p_id:editing,p_token:mn[editing].token,p_text:text,p_name:name,p_color:paper});
+      if(!ok)throw 0;mn[editing]={...mn[editing],text,name,color:paper};
+    }else{
+      const r=await rpc('add_note',{p_hilal:HID,p_text:text,p_name:name,p_color:paper});
+      mn[r.id]={token:r.token,text,name,color:paper};
+    }
+    store.set('hilal_notes_'+HID,mn);store.set('hilal_myname',name);
+    openPanel(null);toast(editing?'اتعدّلت ورقتك':'ورقتك اتلزقت على الهلال 🌙');await loadNotes();
+  }catch(x){$('err').textContent=String(x?.message||'').includes('full')?'الهلال اتملى ورق خلاص.':'حصلت مشكلة، جرّب تاني.'}
+  $('save').disabled=false;
+});
+$('del').onclick=async()=>{
+  const mn=myNotes();if(!editing)return;
+  try{await rpc('delete_note',{p_id:editing,p_token:mn[editing].token});delete mn[editing];store.set('hilal_notes_'+HID,mn);openPanel(null);toast('شيلت ورقتك');loadNotes()}catch(x){$('err').textContent='مقدرتش أشيل الورقة.'}
+};
+
+/* make / customize */
+function openCustom(){
+  draft={...settings};$('cerr').textContent='';$('oname').value=draft.name||store.get('hilal_myname','');
+  const creating=!HID;
+  $('pcTitle').textContent=creating?'اعمل هلالك':'خصّص هلالك';
+  $('csave').textContent=creating?'اعمل هلالي':'احفظ الشكل';
+  swatch($('glazes'),GLAZES,draft.glaze,$('glName'),v=>{draft.glaze=v;applyLook(draft)});
+  segs($('toppers'),TOPPERS,draft.topper,$('tpName'),v=>{draft.topper=v;applyLook(draft)});
+  segs($('lights'),LIGHTS,draft.lights,$('ltName'),v=>{draft.lights=v;applyLook(draft)});
+  openPanel('pc');
+}
+$('csave').onclick=async()=>{
+  draft.name=$('oname').value.trim();
+  if(!draft.name){$('cerr').textContent='اكتب اسمك عشان صحابك يعرفوا ده هلال مين.';$('oname').focus();return}
+  $('csave').disabled=true;$('cerr').textContent='';
+  try{
+    if(!HID){
+      const r=await rpc('create_hilal',{p_name:draft.name,p_glaze:draft.glaze,p_topper:draft.topper,p_lights:draft.lights});
+      const o=owned();o[r.id]=r.code;store.set('hilal_owned',o);store.set('hilal_myname',draft.name);
+      HID=r.id;history.replaceState(null,'','?h='+HID);
+      settings={...draft};applyLook(settings);updateUI();openShare();
+    }else{
+      const ok=await rpc('update_hilal',{p_id:HID,p_code:owned()[HID],p_name:draft.name,p_glaze:draft.glaze,p_topper:draft.topper,p_lights:draft.lights});
+      if(!ok)throw 0;settings={...draft};applyLook(settings);updateUI();openPanel(null);toast('اتحفظ شكل هلالك');
+    }
+  }catch(x){$('cerr').textContent='حصلت مشكلة، جرّب تاني.'}
+  $('csave').disabled=false;
+};
+
+/* share */
+function openShare(){
+  const url=shareLink(),msg=`الزق ورقة على هلالي واكتبلي كلمة حلوة أو دعوة، هفتحها أول يوم رمضان 🌙\n${url}`;
+  $('shareUrl').value=url;$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('codeBox').hidden=!isOwner();$('ocode').textContent=owned()[HID]||'';
+  $('nshare').hidden=!navigator.share;
+  $('nshare').onclick=()=>navigator.share({title:document.title,text:msg.split('\n')[0],url}).catch(()=>{});
+  openPanel('ps');
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);toast('اتنسخ اللينك')}catch(e){$('shareUrl').select();toast('اضغط نسخ من الكيبورد')}};
+
+/* open by code */
+$('fc').addEventListener('submit',async e=>{
+  e.preventDefault();const c=$('ccode').value.trim().toLowerCase();$('ccerr').textContent='';
+  try{const id=await rpc('hilal_by_code',{p_code:c});if(!id){$('ccerr').textContent='الكود ده مش صح.';return}
+    const o=owned();o[id]=c;store.set('hilal_owned',o);location.href='?h='+id;}
+  catch(x){$('ccerr').textContent='حصلت مشكلة، جرّب تاني.'}
+});
+
+/* read a note */
+let reading=null;
+function readNote(d){
+  reading=d;const mine=myNotes()[d.id];
+  if(mine&&!isOpen()){openWrite();return}
+  if(d.text==null){
+    $('rpaper').style.background='#f4efe2';$('rmsg').textContent=`ورقة من ${d.name||'حد بيحبك'}.\nمقفولة لحد أول يوم رمضان، استنّى وهتتفتح.`;$('rsig').textContent=left();
+  }else{$('rpaper').style.background=pick(PAPERS,d.color,PAPERS[0][0]);$('rmsg').textContent=d.text;$('rsig').textContent=d.name?('— '+d.name):''}
+  $('odel').hidden=!isOwner();
+  $('dr').showModal();
+}
+$('odel').onclick=async()=>{if(!reading)return;try{await rpc('owner_delete_note',{p_hilal:HID,p_code:owned()[HID],p_note:reading.id});$('dr').close();toast('اتشالت الورقة');loadNotes()}catch(x){toast('مقدرتش أشيلها')}};
+
+/* ---------- UI state ---------- */
+function left(){const d=Math.ceil((OPEN-new Date())/864e5);return `تتفتح بعد ${d} يوم`}
+function chip(nodes){const c=$('chip');c.innerHTML='';nodes.forEach(n=>c.append(typeof n==='string'?document.createTextNode(n):n))}
+const mk=(tag,txt,fn)=>{const e=document.createElement(tag);e.textContent=txt;if(fn)e.onclick=fn;return e};
+function updateUI(){
+  const n=notes.length;
+  if(!HID){
+    $('title').textContent='خلّي صحابك يزيّنوا هلالك.';
+    $('sub').textContent='يلزقوا عليه ورق فيه كلمة حلوة أو دعوة، وتفتحه أول يوم رمضان.';
+    $('main').textContent='اعمل هلالك';$('main').onclick=openCustom;
+    const mine=Object.keys(owned());
+    chip(mine.length?['عندك هلال؟ ',mk('a','افتح هلالك'),' أو ',mk('button','افتحه بالكود',()=>$('dc').showModal())]:['عندك هلال؟ ',mk('button','افتحه بالكود',()=>$('dc').showModal())]);
+    if(mine.length)$('chip').querySelector('a').href='?h='+mine[mine.length-1];
+    document.title='هلال رمضان';return;
+  }
+  const nm=settings.name||'';
+  $('title').textContent=nm?`هلال ${nm}`:'هلال رمضان';document.title=$('title').textContent;
+  const b=mk('b',String(n));
+  const status=isOpen()?' • رمضان كريم، الورق اتفتح':' • '+left();
+  if(isOwner()){
+    $('sub').textContent=n?'صحابك بيلزقوا ورقهم. الورق هيتفتح أول يوم رمضان.':'ابعت اللينك لصحابك عشان يبدأوا يلزقوا ورقهم.';
+    $('main').textContent='شارك هلالك';$('main').onclick=openShare;
+    chip([b,n===1?' ورقة':' ورق',status,' • ',mk('button','خصّص',openCustom),' • ',mk('button','الزق ورقة',openWrite)]);
+  }else{
+    $('sub').textContent=`الزق ورقة على هلال ${nm||'صاحبك'} واكتبله كلمة حلوة أو دعوة.`;
+    const has=Object.keys(myNotes()).some(id=>notes.some(x=>x.id===id));
+    $('main').textContent=has?'عدّل ورقتك':'الزق ورقتك';$('main').onclick=openWrite;
+    const a=mk('a','اعمل هلالك انت كمان');a.href='./';
+    chip([b,n===1?' ورقة':' ورق',status,' • ',a]);
+  }
+  $('hint').textContent='لفّ المشهد بالماوس أو بصباعك • دوس على أي ورقة';
+}
+async function loadNotes(){
+  if(!HID)return;
+  try{
+    const rows=await rpc('get_notes',{p_id:HID})||[];const mn=myNotes();
+    notes=rows.map(r=>({id:r.id,name:r.name,color:r.color,text:r.text??(mn[r.id]&&isOpen()?mn[r.id].text:null),mine:!!mn[r.id]}));
+    updateUI();window.THREE&&render3D();
+  }catch(e){}
+}
+
+const ok=init3D();
+updateUI();
+(async()=>{
+  if(!HID)return;
+  try{
+    const h=await rpc('get_hilal',{p_id:HID});
+    if(!h){$('title').textContent='الهلال ده مش موجود';$('sub').textContent='اتأكد من اللينك، أو اعمل هلالك انت.';HID=null;history.replaceState(null,'','./');$('main').textContent='اعمل هلالك';$('main').onclick=openCustom;return}
+    if(h.open_at)OPEN=new Date(h.open_at);
+    settings={name:h.name||'',glaze:pick(GLAZES,h.glaze,DEF.glaze),topper:pick(TOPPERS,h.topper,'star'),lights:pick(LIGHTS,h.lights,'warm')};
+    ok&&applyLook(settings);updateUI();
+    await (document.fonts?.ready||Promise.resolve());
+    await loadNotes();
+    setInterval(()=>{if(!document.hidden)loadNotes()},20000);
+  }catch(e){$('sub').textContent='مقدرتش أحمّل الهلال، اتأكد من النت وجرّب تاني.'}
+})();
+setInterval(updateUI,6e4);
+}
+</script>
+</body>
+</html>
