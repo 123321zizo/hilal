@@ -510,10 +510,10 @@ function readNote(d){
   if(d.text==null){
     $('rpaper').style.background='#f4efe2';$('rmsg').textContent=`ورقة من ${d.name||'حد بيحبك'}.\nمقفولة لحد أول يوم رمضان، استنّى وهتتفتح.`;$('rsig').textContent=left();
   }else{$('rpaper').style.background=pick(PAPERS,d.color,PAPERS[0][0]);$('rmsg').textContent=d.text;$('rsig').textContent=d.name?('— '+d.name):''}
-  $('odel').hidden=!isOwner();
+  $('odel').hidden=!isOwner();$('odel').dataset.sure='';$('odel').textContent='شيل الورقة دي';
   $('dr').showModal();
 }
-$('odel').onclick=async()=>{if(!reading)return;try{await rpc('owner_delete_note',{p_hilal:HID,p_code:owned()[HID],p_note:reading.id});$('dr').close();toast('اتشالت الورقة');loadNotes()}catch(x){toast('مقدرتش أشيلها')}};
+$('odel').onclick=async()=>{if(!reading)return;if($('odel').dataset.sure!=='1'){$('odel').dataset.sure='1';$('odel').textContent='متأكد؟ دوس تاني عشان تمسحها';return}try{await rpc('owner_delete_note',{p_hilal:HID,p_code:owned()[HID],p_note:reading.id});$('dr').close();toast('اتشالت الورقة');loadNotes()}catch(x){toast('مقدرتش أشيلها')}};
 
 /* ---------- UI state ---------- */
 function left(){const d=Math.ceil((OPEN-new Date())/864e5);return `تتفتح بعد ${d} يوم`}
